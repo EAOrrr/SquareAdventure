@@ -1,0 +1,77 @@
+[gd_scene load_steps=12 format=3 uid="uid://c17mrsotokprv"]
+
+[ext_resource type="Texture2D" uid="uid://dkutd6sip7kg1" path="res://assets/white.png" id="1_7uws0"]
+[ext_resource type="Script" uid="uid://dv4q1npy8jxws" path="res://scenes/characters/player/player.gd" id="1_t61fv"]
+[ext_resource type="Script" uid="uid://n0s8njy4hero" path="res://scenes/characters/player/idle_state.gd" id="3_686vu"]
+[ext_resource type="Script" uid="uid://dno2eutump7md" path="res://scenes/characters/player/move_state.gd" id="4_hss88"]
+[ext_resource type="Script" uid="uid://s0rubwntxp53" path="res://scenes/characters/player/jump_state.gd" id="5_qd3e3"]
+[ext_resource type="Script" uid="uid://byfpfmy488k78" path="res://scenes/characters/player/fall_state.gd" id="6_6avc5"]
+[ext_resource type="Script" uid="uid://0tauo07dacwq" path="res://scenes/characters/player/wall_slide_state.gd" id="7_xuses"]
+[ext_resource type="Script" uid="uid://mfveunit3670" path="res://scenes/characters/player/wall_jump_state.gd" id="8_42irl"]
+[ext_resource type="Script" uid="uid://2wixksyoqq2s" path="res://scenes/characters/player/glide_state.gd" id="9_3xnwo"]
+[ext_resource type="Script" uid="uid://bao8eynywrx6x" path="res://scenes/characters/player/state_label.gd" id="9_42irl"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xxgcw"]
+size = Vector2(32, 32)
+
+[node name="Player" type="CharacterBody2D"]
+collision_layer = 2
+collision_mask = 5
+script = ExtResource("1_t61fv")
+
+[node name="Root" type="Node2D" parent="."]
+
+[node name="Sprite2D" type="Sprite2D" parent="Root"]
+texture = ExtResource("1_7uws0")
+
+[node name="RayCast2D" type="RayCast2D" parent="Root"]
+target_position = Vector2(17, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_xxgcw")
+debug_color = Color(0.642574, 0.471563, 0.613082, 0.42)
+
+[node name="JumpRequestTimer" type="Timer" parent="."]
+wait_time = 0.1
+one_shot = true
+
+[node name="CoyoteTimer" type="Timer" parent="."]
+wait_time = 0.1
+one_shot = true
+
+[node name="LimboHSM" type="LimboHSM" parent="."]
+
+[node name="IdleState" type="LimboState" parent="LimboHSM"]
+script = ExtResource("3_686vu")
+
+[node name="MoveState" type="LimboState" parent="LimboHSM"]
+script = ExtResource("4_hss88")
+
+[node name="JumpState" type="LimboState" parent="LimboHSM"]
+script = ExtResource("5_qd3e3")
+
+[node name="FallState" type="LimboState" parent="LimboHSM"]
+script = ExtResource("6_6avc5")
+
+[node name="WallSlideState" type="LimboState" parent="LimboHSM"]
+script = ExtResource("7_xuses")
+
+[node name="WallJumpState" type="LimboState" parent="LimboHSM"]
+script = ExtResource("8_42irl")
+
+[node name="StompReadyState" type="LimboState" parent="LimboHSM"]
+
+[node name="StompFallingState" type="LimboState" parent="LimboHSM"]
+
+[node name="StompState" type="LimboState" parent="LimboHSM"]
+
+[node name="GlideState" type="LimboState" parent="LimboHSM"]
+script = ExtResource("9_3xnwo")
+
+[node name="StateLabel" type="Label" parent="." node_paths=PackedStringArray("limbo_hsm")]
+offset_left = -16.0
+offset_top = -38.0
+offset_right = 24.0
+offset_bottom = -15.0
+script = ExtResource("9_42irl")
+limbo_hsm = NodePath("../LimboHSM")
